@@ -55,15 +55,18 @@ like errors or redundancy and they are not. Do not "tidy" them.
    tracks the panel at every breakpoint; keep them in sync.
 
 3. **`--wordmark-size` redefined per breakpoint** — cannot be collapsed into one
-   `clamp()`. The lockup measures ~10.15× its font-size, and the ceiling at any
+   `clamp()`. The lockup measures ~11.0× its font-size, and the ceiling at any
    width is (panel content − 2rem gap − U of T mark). The mark resizes at
    breakpoints too. Exceed the ceiling and it wraps to a second line, because
    `.masthead` has `flex-wrap: wrap`.
 
-4. **`.wordmark-name` uses the system stack, not the site's web fonts** —
-   deliberate. Its proportions were measured against the 2014 bitmap in a light
-   system face, and the stack leads with `-apple-system` etc., which ship a true
-   Light at `font-weight: 300`. Do not switch it to Inter or Source Serif.
+4. **`.wordmark-name` is Inter Light (300) from a separate font file** —
+   `assets/fonts/Inter-300-latin.woff2`, declared as its own `@font-face`; the
+   400–600 file does not contain the light weight. The fallback stack leads
+   with `-apple-system` etc., which ship a true Light. Chosen 2026-12-19 over a
+   serif setting so the mark stays secondary to the U of T crest. Inter is a
+   little wider than the old system face; the per-breakpoint `--wordmark-size`
+   values were re-checked against the mark after the switch.
 
 5. **`.page-title-hidden h1.title`** — not dead code. It hides the redundant
    "Research" heading visually while keeping the `h1` for screen readers and search
