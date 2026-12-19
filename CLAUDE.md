@@ -8,8 +8,12 @@ site. Read this before changing anything.
 
 - **Quarto** static site. Source is `.qmd` + one hand-written stylesheet. No
   framework, no build tooling beyond Quarto, no JavaScript except a small BibTeX
-  modal. There is no component library — the whole design is ~470 lines of CSS in
+  modal. There is no component library — the whole design is ~750 lines of CSS in
   `assets/styles.css`.
+- **Type is self-hosted.** Inter (body) and Source Serif 4 (headings, paper
+  titles) are variable `.woff2` files in `assets/fonts/`, declared at the top of
+  `assets/styles.css` and listed under `resources` in `_quarto.yml`. Nothing is
+  fetched from Google or any other third party. The wordmark does not use them.
 - Deploys from `main` via GitHub Actions to GitHub Pages, live within 1–3 minutes
   of a push. **A push to `main` publishes to the public site.**
 - `dyrda.info` is a working academic profile. PDFs under `/files/` are cited in
@@ -56,16 +60,24 @@ like errors or redundancy and they are not. Do not "tidy" them.
    breakpoints too. Exceed the ceiling and it wraps to a second line, because
    `.masthead` has `flex-wrap: wrap`.
 
-4. **`.wordmark-name` does not lead with Roboto**, unlike `body` — deliberate.
-   Only Roboto Regular/Medium/Bold are commonly installed, so naming Roboto first
-   renders `font-weight: 300` as regular weight. The stack leads with
-   `-apple-system` etc., which ship a true Light.
+4. **`.wordmark-name` uses the system stack, not the site's web fonts** —
+   deliberate. Its proportions were measured against the 2014 bitmap in a light
+   system face, and the stack leads with `-apple-system` etc., which ship a true
+   Light at `font-weight: 300`. Do not switch it to Inter or Source Serif.
 
 5. **`.page-title-hidden h1.title`** — not dead code. It hides the redundant
    "Research" heading visually while keeping the `h1` for screen readers and search
    results; the `.section-head` h2s nest under it. Applied via `body-classes` in
    `research/index.qmd`, and only there — Discussions and CV have no section head
    to stand in for a title, so theirs stay visible.
+
+6. **`.sitenav` has `overflow-x: auto` and is still sticky** — the element's own
+   overflow is fine; only an *ancestor's* overflow breaks sticky. It exists so
+   the bar is one scrolling row on phones (a wrapped row would strand the active
+   underline mid-bar). The underline is drawn from `--nav-x` and `--nav-pad-b`
+   at the padding edge, because `overflow-x: auto` clips anything lower; the
+   phone breakpoint masks the right edge so the clipped last label reads as
+   "scrolls", not "broken".
 
 ## The wordmark
 

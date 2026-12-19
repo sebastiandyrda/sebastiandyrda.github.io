@@ -11,6 +11,8 @@ project:
   resources:
     - gfx/**
     - files/**
+    # Self-hosted web fonts, referenced from assets/styles.css as url(fonts/...).
+    - assets/fonts/**
     # GitHub Pages reads the custom domain from a CNAME file in the published
     # artifact. This deploys via Actions rather than from a branch, so if CNAME
     # is missing here the domain setting can be dropped on a later render.

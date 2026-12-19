@@ -2,8 +2,8 @@
      tag un-verifies the property and Search Console stops reporting. -->
 <meta name="google-site-verification" content="FmFE-d38CrzquY2gbqKs_TMqAr1_K7OcYOtp0LDUMw4" />
 
-<!-- Type: Inter for body copy, Source Serif 4 for headings and paper titles.
-     display=swap so text renders in the fallback face until the files arrive. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500..600&display=swap" rel="stylesheet">
+<!-- Type: Inter for body copy, Source Serif 4 for headings and paper titles,
+     served from this site (see the fonts block in assets/styles.css). The two
+     latin files are preloaded so the first paint already uses them. -->
+<link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
