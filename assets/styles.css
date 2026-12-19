@@ -12,10 +12,12 @@
   --ink:        #3f4450;
   --ink-soft:   #6f7480;
   --rule:       #e2e5ea;
-  --field:      #dbdbdb;
+  --field:      #f2f3f5;
   --panel:      #ffffff;
   --measure:    68rem;
   --pad:        clamp(1.25rem, 4vw, 3.75rem);
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,10 +28,9 @@ body {
   margin: 0;
   background: var(--field);
   color: var(--ink);
-  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
-               Helvetica, Arial, sans-serif;
+  font-family: var(--sans);
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -46,7 +47,7 @@ img { max-width: 100%; height: auto; }
   background: var(--panel);
   min-height: 100vh;
   padding: 0 var(--pad);
-  box-shadow: 0 0 40px rgba(0, 0, 0, .06);
+  box-shadow: 0 1px 2px rgba(20, 30, 50, .04), 0 12px 40px rgba(20, 30, 50, .06);
 }
 
 main { padding-bottom: 5rem; }
@@ -113,55 +114,86 @@ main { padding-bottom: 5rem; }
    scroll through the gutters either side of it. */
 
 .sitenav {
+  /* Link side padding and the bar's bottom padding are variables because the
+     active underline is drawn from them: it must span the label exactly and
+     sit on the rule below, at every breakpoint. */
+  --nav-x: .9rem;
+  --nav-pad-b: .5rem;
   position: sticky;
   top: 0;
   z-index: 20;
   background: var(--panel);
   display: flex;
-  gap: .35rem;
-  flex-wrap: wrap;
+  gap: .25rem;
+  /* One row, always. On a phone the row scrolls sideways instead of wrapping,
+     because a wrapped row would leave the underline hanging mid-bar. Scrolling
+     the nav itself does not break `position: sticky` - only an ancestor's
+     overflow would. */
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   border-bottom: 1px solid var(--rule);
   margin: 0 calc(-1 * var(--pad)) 2.5rem;
-  padding: .5rem var(--pad);
+  /* Pull the first label flush with the content edge: the link's own side
+     padding would otherwise indent "Home" past the page's left margin. */
+  padding: .5rem var(--pad) var(--nav-pad-b) calc(var(--pad) - var(--nav-x));
 }
+
+.sitenav::-webkit-scrollbar { display: none; }
 
 .sitenav a {
+  position: relative;
+  flex: none;
   display: block;
-  padding: .5rem 1.15rem;
-  border-radius: 4px;
+  padding: .5rem var(--nav-x);
   color: var(--ink-soft);
   font-size: .9rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: .07em;
   text-transform: uppercase;
-  transition: background .15s ease, color .15s ease;
+  transition: color .15s ease;
 }
 
-.sitenav a:hover { background: #f1f2f4; color: var(--navy); text-decoration: none; }
-
-.sitenav a.active {
-  background: var(--navy);
-  color: #fff;
+/* The active marker is a red underline on the rule, not a filled block.
+   Placed at the bar's padding edge: `overflow-x: auto` clips at that edge, so
+   anything lower would be cut off. */
+.sitenav a::after {
+  content: "";
+  position: absolute;
+  left: var(--nav-x);
+  right: var(--nav-x);
+  bottom: calc(-1 * var(--nav-pad-b));
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
 }
+
+.sitenav a:hover { color: var(--navy); text-decoration: none; }
+.sitenav a:hover::after,
+.sitenav a.active::after { transform: scaleX(1); }
+.sitenav a.active { color: var(--navy); }
 
 /* ------------------------------------------------------------ headings */
 
 h1, h2, h3 {
   color: var(--navy);
-  font-weight: 500;
+  font-family: var(--serif);
+  font-weight: 600;
   line-height: 1.25;
   margin: 0 0 .75rem;
 }
 
-h1 { font-size: 1.5rem; }
+h1 { font-size: 1.7rem; }
 
 .section-head {
   display: inline-block;
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   color: var(--red);
-  border-bottom: 3px solid var(--red);
+  border-bottom: 2px solid var(--red);
   padding: 0 2.5rem .3rem 0;
-  margin: 2.75rem 0 1.35rem;
+  margin: 3.25rem 0 1.5rem;
 }
 
 .section-head:first-of-type { margin-top: .5rem; }
@@ -190,7 +222,7 @@ h1 { font-size: 1.5rem; }
    photo exists - without one the text simply runs full width rather than
    leaving a 240px hole. */
 
-.home-top { display: grid; gap: 2.75rem; align-items: start; }
+.home-top { display: grid; gap: 3rem; align-items: start; }
 .home-top:has(.portrait) { grid-template-columns: 240px 1fr; }
 
 .home-top .portrait {
@@ -200,7 +232,7 @@ h1 { font-size: 1.5rem; }
   border-radius: 4px;
 }
 
-.home-intro { display: flex; flex-direction: column; gap: 1.5rem; }
+.home-intro { display: flex; flex-direction: column; gap: 1.75rem; }
 
 /* The flex gap owns the spacing here, so the standalone margins would double up. */
 .home-h1,
@@ -213,8 +245,8 @@ h1 { font-size: 1.5rem; }
 .featured-card {
   border: 1px solid var(--rule);
   background: #fafbfc;
-  border-radius: 4px;
-  padding: 1.4rem 1.6rem;
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
   display: flex;
   flex-direction: column;
   gap: .3rem;
@@ -232,8 +264,9 @@ h1 { font-size: 1.5rem; }
 
 .featured-title {
   color: var(--navy);
-  font-weight: 500;
-  font-size: 1.1rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
   line-height: 1.35;
 }
 .featured-title:hover { color: var(--red); }
@@ -250,7 +283,7 @@ h1 { font-size: 1.5rem; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0 3.5rem;
-  margin-top: 2.5rem;
+  margin-top: 3.25rem;
 }
 
 .news-label {
@@ -280,8 +313,8 @@ h1 { font-size: 1.5rem; }
 
 .intro h1,
 .home-h1 {
-  font-size: 1.45rem;
-  font-weight: 500;
+  font-size: 1.6rem;
+  font-weight: 600;
   margin-bottom: 1.5rem;
   padding-left: .9rem;
   border-left: 5px solid var(--red);
@@ -328,6 +361,13 @@ h1 { font-size: 1.5rem; }
   padding-left: .2rem;
 }
 
+/* A hairline between entries. It starts at the text edge, not the number,
+   because the marker sits outside the box - that is what keeps it a list. */
+.pub-list > li + li {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.35rem;
+}
+
 .pub-list > li::marker {
   color: var(--red);
   font-weight: 500;
@@ -337,8 +377,9 @@ h1 { font-size: 1.5rem; }
 
 .pub-title {
   color: var(--navy);
-  font-weight: 500;
-  font-size: 1.02rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.12rem;
   line-height: 1.35;
 }
 
@@ -362,19 +403,23 @@ h1 { font-size: 1.5rem; }
   color: var(--ink-soft);
   font: inherit;
   font-size: .82rem;
+  font-weight: 500;
   line-height: 1.5;
   cursor: pointer;
   transition: border-color .15s ease, color .15s ease, background .15s ease;
 }
 
+/* Pills fill on hover - navy for links, red for the BibTeX button - so the
+   two kinds stay told apart in both states. */
 .pub-link:hover {
-  border-color: var(--red);
-  background: #fff;
-  color: var(--red);
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
   text-decoration: none;
 }
 
 button.pub-link { border-color: #d6c2c2; color: var(--red-dark); }
+button.pub-link:hover { border-color: var(--red); background: var(--red); }
 
 /* --------------------------------------------------- BibTeX modal */
 
@@ -560,16 +605,16 @@ html, body { max-width: 100%; overflow-x: clip; }
   .masthead .wordmark { --wordmark-size: clamp(1.6rem, 5.2vw, 3rem); }
   .masthead .affiliation img { width: clamp(115px, 28vw, 165px); }
 
-  .sitenav { margin-bottom: 1.75rem; }
-  .sitenav a { padding: .5rem .85rem; font-size: .82rem; }
+  .sitenav { --nav-x: .85rem; margin-bottom: 1.75rem; }
+  .sitenav a { font-size: .82rem; }
 
   .section-head {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     padding-right: 1.5rem;
     margin: 2rem 0 1.1rem;
   }
 
-  .intro h1, .home-h1 { font-size: 1.2rem; }
+  .intro h1, .home-h1 { font-size: 1.35rem; }
   .lead { font-size: 1rem; margin-bottom: 2rem; }
 
   .home-top { gap: 2rem; }
@@ -596,14 +641,22 @@ html, body { max-width: 100%; overflow-x: clip; }
   .masthead .wordmark { --wordmark-size: clamp(1.4rem, 8.2vw, 2.6rem); }
   .masthead .affiliation img { width: min(155px, 48vw); }
 
-  .sitenav { gap: .25rem; padding-bottom: .4rem; }
+  .sitenav {
+    --nav-x: .7rem;
+    --nav-pad-b: .4rem;
+    /* Five labels do not fit a phone row, so the last one is clipped at the
+       edge. Fade it out there so the clip reads as "scrolls", not "broken". */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+  }
   .sitenav a {
-    padding: .45rem .7rem;
+    padding-top: .45rem;
+    padding-bottom: .45rem;
     font-size: .78rem;
     letter-spacing: .05em;
   }
 
-  .intro h1, .home-h1 { font-size: 1.1rem; padding-left: .7rem; border-left-width: 4px; }
+  .intro h1, .home-h1 { font-size: 1.25rem; padding-left: .7rem; border-left-width: 4px; }
   .factgrid { grid-template-columns: 1fr; gap: 0; }
 
   /* Photo first, then text - the 240px/1fr grid collapses to one column. */
@@ -615,7 +668,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .featured-card { padding: 1.1rem 1.2rem; }
 
   .pub-list { padding-left: 1.5em; }
-  .pub-title { font-size: .98rem; }
+  .pub-title { font-size: 1.05rem; }
   .pub-authors, .pub-venue, .pub-note { font-size: .9rem; }
 
   .bib-overlay { padding: .6rem; }
