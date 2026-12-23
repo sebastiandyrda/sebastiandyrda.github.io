@@ -441,23 +441,6 @@ h1 { font-size: 1.7rem; }
   line-height: 1.35;
 }
 
-.pub-new {
-  display: inline-block;
-  vertical-align: .18em;
-  margin-left: .45rem;
-  padding: .05rem .45rem .08rem;
-  border: 1px solid var(--red);
-  border-radius: 999px;
-  color: var(--red);
-  font-family: var(--sans);
-  font-size: .66rem;
-  font-weight: 600;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
 .pub-authors, .pub-venue, .pub-note { font-size: .95rem; }
 .pub-venue .venue, .venue { color: var(--red); font-style: italic; }
 .pub-note { color: var(--ink-soft); }
