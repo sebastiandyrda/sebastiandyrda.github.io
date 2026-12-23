@@ -411,11 +411,13 @@ def render_entry(idx, etype, key, fields):
     parts = ['<li id="%s">' % html.escape(key)]
     # Linked only when the paper has a page. Styled to look identical to the
     # unlinked span at rest, so the list reads exactly as it did before.
+    shown = html.escape(strip_latex(title))
+    if f.get("sitenew"):  # small tag on the title line; inline-block, so no underline
+        shown += '<span class="pub-new">%s</span>' % html.escape(strip_latex(f["sitenew"]))
     if has_page(f):
-        parts.append('<a class="pub-title" href="/research/%s/">%s</a>'
-                     % (page_slug(f), html.escape(strip_latex(title))))
+        parts.append('<a class="pub-title" href="/research/%s/">%s</a>' % (page_slug(f), shown))
     else:
-        parts.append('<span class="pub-title">%s</span>' % html.escape(strip_latex(title)))
+        parts.append('<span class="pub-title">%s</span>' % shown)
 
     if f.get("siteauthors"):
         parts.append('<span class="pub-authors">%s</span>' % byline(f["siteauthors"]))
