@@ -57,8 +57,8 @@ Toronto, ON M5S 3G7, Canada
 [News]{.news-label}
 
 ::: {.news-row}
-[Jul 2026]{.news-date}
-Updated version of "Global Ripple Effects of Corporate Tax Reforms", [NBER Working Paper 34627](https://www.nber.org/papers/w34627){target="_blank"}
+[Dec 2026]{.news-date}
+New working paper: ["Multinational Production and Substitution Toward Intangibles"](/files/DHSS_IntanElast.pdf){target="_blank"}, with Guangbin Hong, Muhammad Ali Sajid and Joseph B. Steinberg
 :::
 :::
 
