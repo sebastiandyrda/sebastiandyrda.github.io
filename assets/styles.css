@@ -817,3 +817,27 @@ a.pub-title:hover {
 
 .paper-back a { color: var(--ink-soft); text-decoration: none; }
 .paper-back a:hover { color: var(--red); }
+
+/* Estimate tables on a paper page (from files/intangible-elasticities.csv). */
+.estimates a, .paper-abstract a:not(.pub-link) {
+  color: var(--navy-soft);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.estimates { max-width: 47rem; overflow-x: auto; margin: 0 0 1.5rem; }
+.estimates table { width: 100%; border-collapse: collapse; font-size: .91rem; line-height: 1.4; }
+.estimates caption { text-align: left; color: var(--navy); padding: 0 0 .6rem; font-weight: 600; }
+.estimates th, .estimates td {
+  padding: .5rem .55rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+}
+.estimates tbody th { font-weight: 500; }
+.estimates thead { background: var(--field); color: var(--navy); }
+.estimates small { display: block; color: var(--ink); margin-top: .15rem; }
+.estimates td:nth-child(2) { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+@media (max-width: 32rem) {
+  .estimates th, .estimates td { padding: .42rem .25rem; font-size: .82rem; }
+  .estimates th, .estimates td { overflow-wrap: break-word; }
+}

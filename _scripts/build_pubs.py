@@ -5,6 +5,7 @@ Run automatically by Quarto (see the pre-render hook in _quarto.yml).
 No third-party dependencies - stdlib only.
 """
 
+import csv
 import os
 import re
 import sys
@@ -300,8 +301,16 @@ def citation_meta(key, f, etype):
         if href and href.startswith("/files/") and href.endswith(".pdf"):
             tag("citation_pdf_url", SITE_URL + href)
             break
-    if f.get("sitejournal"):
-        tag("citation_journal_title", strip_latex(f["sitejournal"]))
+    # A display label may refer to a journal that requested a revision.
+    if etype == "article" and f.get("journal"):
+        tag("citation_journal_title", strip_latex(f["journal"]))
+        for field, name in (("volume", "volume"), ("number", "issue"), ("issn", "issn")):
+            if f.get(field):
+                tag("citation_" + name, strip_latex(f[field]))
+        pages = re.fullmatch(r"(\d+)[–-]+(\d+)", f.get("pages", ""))
+        if pages:
+            tag("citation_firstpage", pages[1])
+            tag("citation_lastpage", pages[2])
     elif etype == "techreport":
         if f.get("institution"):
             tag("citation_technical_report_institution", strip_latex(f["institution"]))
@@ -310,6 +319,38 @@ def citation_meta(key, f, etype):
     if f.get("doi"):
         tag("citation_doi", strip_latex(f["doi"]))
     return out
+
+
+def elasticity_table():
+    """Publish the same observations as HTML and CSV, with source locators."""
+    blocks = []
+    path = os.path.join(ROOT, "files", "intangible-elasticities.csv")
+    with open(path, newline="", encoding="utf-8") as fh:
+        data = list(csv.DictReader(fh))
+    for group, cols, caption in [
+        ("DHSS", [("specification", "Method"), ("sigma", "σ"), ("se", "SE"), ("locator", "Source")],
+         "U.S. public firms · Dyrda, Hong, Sajid and Steinberg (2026)"),
+        ("comparison", [("study", "Study"), ("sigma", "σ"), ("input_a", "Input"), ("input_b", "Other input")],
+         "Other studies in Figure 5 · Each row compares a different pair of inputs")
+    ]:
+        blocks.append('<div class="estimates" role="region" aria-label="%s" tabindex="0">' % caption)
+        blocks.append('<table><caption>%s</caption><thead><tr>' % caption)
+        blocks.extend('<th scope="col">%s</th>' % label for _, label in cols)
+        blocks.append("</tr></thead><tbody>")
+        for row in data:
+            if row["group"] != group:
+                continue
+            blocks.append("<tr>")
+            for i, (field, _) in enumerate(cols):
+                value = html.escape(row[field])
+                if field == "study":
+                    value += "<small>%s</small>" % html.escape(row["locator"])
+                if field == "locator":
+                    value = '<a href="/files/DHSS_IntanElast.pdf#page=%s">%s</a>' % (int(row["pdf_page"]), value)
+                blocks.append('<th scope="row">%s</th>' % value if i == 0 else '<td>%s</td>' % value)
+            blocks.append("</tr>")
+        blocks.append("</tbody></table></div>")
+    return "\n".join(blocks)
 
 
 def render_paper_page(etype, key, fields):
@@ -370,6 +411,13 @@ def render_paper_page(etype, key, fields):
     if links:
         doc.append('<span class="pub-links paper-links">%s</span>' % "\n".join(links))
         doc.append("")
+    note = os.path.join(ROOT, "_paper_notes", key + ".md")
+    if os.path.isfile(note):
+        with open(note, encoding="utf-8") as fh:
+            note_text = fh.read()
+        if "<!-- elasticity-table -->" in note_text:
+            note_text = note_text.replace("<!-- elasticity-table -->", elasticity_table())
+        doc.extend([note_text, ""])
     doc.append('<p class="paper-back"><a href="../">&larr; All research</a></p>')
     doc.append("")
     doc.append("{{< include /_generated/bibdata.md >}}")
@@ -525,12 +573,14 @@ def main():
             fh.write("\n".join(chunks) + "\n")
 
     # One hidden <script type="text/plain"> per entry; the JS reads these.
+    # Script contents are raw text: HTML-escaping would put literal &quot;
+    # in the copied BibTeX. Only "<" is protected, so nothing closes the tag.
     store = []
     for etype, key, fields in entries:
         if fdict(fields).get("sitebib", "yes").lower() == "no":
             continue
         store.append('<script type="text/plain" class="bib-src" data-key="%s">%s</script>'
-                     % (html.escape(key), html.escape(bibtex_text(etype, key, fields))))
+                     % (html.escape(key), bibtex_text(etype, key, fields).replace("<", r"{\textless{}}")))
     with open(os.path.join(OUT, "bibdata.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(store) + "\n")
 

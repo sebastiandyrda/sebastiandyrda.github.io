@@ -136,3 +136,12 @@ hosting company.
 If a deploy goes red but the build step passed, it is usually
 `actions/deploy-pages` timing out in GitHub's queue. Re-run the job; do not debug
 the repo.
+
+## Paper notes and the elasticity table
+
+`_paper_notes/<bibkey>.md` is optional extra text appended to that paper's page.
+`DHSS_IntanElast.md` includes a table generated from
+`files/intangible-elasticities.csv`. When that paper is revised, recheck the
+CSV's numbers and `pdf_page` anchors, and the Figure 5 link in the note.
+Scholar journal metadata comes from the `journal` field of `@article` entries,
+never from `sitejournal`, which can name a journal that only gave an R&R.
