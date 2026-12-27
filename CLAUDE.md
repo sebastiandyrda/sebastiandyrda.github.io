@@ -148,3 +148,6 @@ never from `sitejournal`, which can name a journal that only gave an R&R.
 
 `_scripts/version_css.py` (post-render) links the stylesheet as `styles.css?v=<hash>`,
 so a deploy never shows new HTML with a browser's cached old CSS. Keep it.
+Six other notes show a "Key figure" cropped from the posted manuscript PDF
+(`gfx/figs/`, 200 dpi via pdftoppm). Recrop and recheck the caption and page
+anchor when that PDF is replaced; only strong figures are shown, by his choice.

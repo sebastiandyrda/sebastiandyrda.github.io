@@ -902,6 +902,12 @@ a.pub-title:hover {
 }
 .sigma-note { max-width: 47rem; font-size: .85rem; line-height: 1.5; color: var(--ink-soft); margin-bottom: 1.5rem; }
 
+/* A figure cropped from the paper, on its page (_paper_notes/<key>.md). */
+.paper-fig { max-width: 47rem; margin: 0 0 2rem; }
+.paper-fig img { display: block; width: 100%; height: auto; }
+.paper-fig figcaption { margin-top: .7rem; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
+.paper-fig a { color: var(--navy-soft); text-decoration: underline; text-underline-offset: .15em; }
+
 @media (max-width: 40rem) {
   .sigma-fig li, .sigma-head, .sigma-axis { grid-template-columns: minmax(0, 1fr) 45%; column-gap: .8rem; }
   .sigma-head span:first-child, .sigma-study { text-align: left; }
