@@ -1,6 +1,6 @@
 <h2 class="section-head">Key figure</h2>
 
 <figure class="paper-fig">
-<img src="/gfx/figs/jie.png" width="1427" height="1528" loading="lazy" alt="Lost profits and GDP in four regions as the profit reallocation share and the global minimum tax rate increase.">
-<figcaption>Effects of scaling up each OECD pillar, one region per row. Left: the share of profits reallocated under Pillar 1. Right: the global minimum tax rate under Pillar 2. Solid lines show lost profits relative to the benchmark, and dashed lines show the percent change in GDP. <a href="/files/DyrdaHongSteinberg_TaxingMNEs.pdf#page=41">Figure 1 in the paper</a>.</figcaption>
+<img src="/gfx/figs/jie.png" width="1343" height="1507" loading="lazy" alt="Heatmaps of lost profits and the drop in real GDP in four regions, for each combination of the Pillar 1 reallocation share and the Pillar 2 global minimum tax rate.">
+<figcaption>Effects of the two OECD pillars combined, one region per row. In each panel the horizontal axis is the share of profits reallocated under Pillar 1 (%) and the vertical axis is the global minimum tax rate under Pillar 2 (%). Left: lost profits relative to the benchmark. Right: the percent drop in real GDP. Either pillar reduces profit shifting, but the GDP loss rises mainly with Pillar 1. <a href="/files/DyrdaHongSteinberg_TaxingMNEs.pdf#page=42">Figure 2 in the paper</a>.</figcaption>
 </figure>
