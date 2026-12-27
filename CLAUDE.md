@@ -154,3 +154,5 @@ anchor when that PDF is replaced; only strong figures are shown, by his choice.
 Give a replaced figure a NEW file name: images are cached for ten minutes and
 are not versioned the way styles.css is. The JIE figure comes from the slides.
 
+
+- The JME paper has no figures, so its key figure is a dot plot written by hand in `_paper_notes/DHS_OptTax_JME.md` (styles `.tax-*`, axis 0 to 25) from Tables 1 and 2 of the working paper. Dot positions are `100 * rate / 25` percent.

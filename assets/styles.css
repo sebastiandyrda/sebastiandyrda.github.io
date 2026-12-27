@@ -918,6 +918,66 @@ a.pub-title:hover {
   .sigma-track { grid-column: 2; grid-row: 1 / span 2; }
 }
 
+/* Dot plot written by hand in _paper_notes/DHS_OptTax_JME.md (axis runs 0 to 25). */
+.tax-fig { max-width: 47rem; margin: 0 0 1rem; font-size: .91rem; line-height: 1.35; }
+.tax-fig figcaption { color: var(--navy); font-weight: 600; margin-bottom: .6rem; }
+.tax-fig ul { list-style: none; margin: 0; padding: 0; }
+.tax-key { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 0 0 .9rem; font-size: .84rem; color: var(--ink-soft); }
+.tax-key span { display: inline-flex; align-items: center; gap: .45rem; }
+.tax-key i { position: static; margin: 0; flex: none; }
+.tax-fig li, .tax-head, .tax-axis {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 13rem;
+  column-gap: 1.2rem;
+  align-items: center;
+  margin: 0;
+}
+.tax-head { border-bottom: 1px solid var(--ink-soft); padding-bottom: .35rem; font-size: .8rem; color: var(--ink-soft); }
+.tax-region { text-align: right; color: var(--navy); font-weight: 500; }
+.tax-track {
+  position: relative;
+  height: 2.9rem;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+.tax-pt {
+  position: absolute;
+  top: 50%;
+  width: .9rem; height: .9rem;
+  margin: -.45rem 0 0 -.45rem;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  box-sizing: border-box;
+  background: var(--red);
+}
+.tax-pt.s0 { background: #eda5a5; }
+.tax-pt.s1 { background: #d95c5c; }
+.tax-pt.s2 { background: var(--red-dark); }
+.tax-now {
+  position: absolute;
+  top: 50%;
+  width: 3px; height: 1.5rem;
+  margin: -.75rem 0 0 -1.5px;
+  background: var(--navy);
+}
+.tax-key .tax-now { height: 1rem; }
+.tax-vals { display: grid; grid-template-columns: repeat(4, 1fr); text-align: right; font-variant-numeric: tabular-nums; }
+.tax-vals b { font-weight: 600; color: var(--navy); }
+.tax-head .tax-vals b { font-weight: 500; color: var(--ink-soft); }
+.tax-head .tax-vals b:first-child { color: var(--navy); }
+.tax-axis { align-items: start; }
+.tax-ticks { position: relative; height: 1.7rem; border-top: 1px solid var(--ink-soft); }
+.tax-ticks i { position: absolute; top: .3rem; transform: translateX(-50%); font-style: normal; font-size: .8rem; color: var(--ink-soft); }
+@media (max-width: 40rem) {
+  .tax-fig li, .tax-head, .tax-axis { grid-template-columns: minmax(0, 1fr); }
+  .tax-head span:not(.tax-vals), .tax-axis span:not(.tax-ticks) { display: none; }
+  .tax-head .tax-vals, .tax-fig li .tax-vals { max-width: 15rem; }
+  .tax-fig li { padding-top: .7rem; border-bottom: 1px solid var(--rule); }
+  .tax-region { text-align: left; }
+  .tax-fig li .tax-vals { order: 2; }
+  .tax-track { order: 3; }
+  .tax-head .tax-vals { margin-left: 0; }
+}
+
 /* 404: suggestion built from the missing file's name (see 404.qmd). */
 .nf-hint { display: none; }
 .nf-hint.on {
