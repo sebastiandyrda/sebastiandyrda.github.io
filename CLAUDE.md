@@ -145,3 +145,6 @@ generated from `files/intangible-elasticities.csv`. When that paper is revised, 
 CSV's numbers and `pdf_page` anchors, and the Figure 5 link in the note.
 Scholar journal metadata comes from the `journal` field of `@article` entries,
 never from `sitejournal`, which can name a journal that only gave an R&R.
+
+`_scripts/version_css.py` (post-render) links the stylesheet as `styles.css?v=<hash>`,
+so a deploy never shows new HTML with a browser's cached old CSS. Keep it.

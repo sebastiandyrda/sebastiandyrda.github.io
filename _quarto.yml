@@ -7,7 +7,9 @@ project:
     - "*"
     - "!CLAUDE.md"
   pre-render: python3 _scripts/build_pubs.py
-  post-render: python3 _scripts/clean_sitemap.py
+  post-render:
+    - python3 _scripts/clean_sitemap.py
+    - python3 _scripts/version_css.py
   resources:
     - gfx/**
     - files/**
