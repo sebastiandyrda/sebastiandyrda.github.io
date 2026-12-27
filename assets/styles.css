@@ -917,3 +917,17 @@ a.pub-title:hover {
   .sigma-input { grid-column: 1; grid-row: 2; padding: 0 0 .45rem; font-size: .82rem; }
   .sigma-track { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* 404: suggestion built from the missing file's name (see 404.qmd). */
+.nf-hint { display: none; }
+.nf-hint.on {
+  display: block;
+  max-width: 42rem;
+  margin: 0 0 1.5rem;
+  padding: .9rem 1.1rem;
+  border-left: 3px solid var(--red);
+  background: var(--field);
+  color: var(--navy);
+  font-weight: 500;
+}
+.nf-hint a { color: var(--navy); text-decoration: underline; text-underline-offset: .15em; }

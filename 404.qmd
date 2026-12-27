@@ -3,13 +3,53 @@ title: "Page not found"
 pagetitle: "Page not found"
 ---
 
-This page does not exist. The site was rebuilt in 2026 and a few old addresses
-changed — in particular the teaching page was retired, and addresses ending in
-`.php` are gone.
+::: {#nf-hint .nf-hint}
+:::
 
-Everything that moved is reachable from the menu above. Papers and slides kept
-their original addresses under `/files/`, so links cited in published work still
-resolve.
+This address no longer exists. Older drafts and slides were removed so that only
+the current version of each paper is online.
+
+- [Research](/research/) has every paper, with its latest PDF, slides and BibTeX.
+- [CV](/cv/), [Discussions](/discussions/) and [Teaching](/teaching/) are in the menu above.
 
 If you followed a link that should work, please [let me
 know](mailto:sebastian.dyrda@utoronto.ca).
+
+```{=html}
+<script>
+/* A deleted file's name usually says which paper it belonged to. Point the
+   visitor at that paper's page. First match wins; unclear names get no hint. */
+(function () {
+  var R = "/research/";
+  var rules = [
+    [/dyrda_?pedroni/, R + "optimal-fiscal-policy-in-a-model-with-uninsurable-idiosyncratic-income-risk/", "Optimal Fiscal Policy in a Model with Uninsurable Idiosyncratic Income Risk"],
+    [/ddhp/, R + "optimal-climate-policy-with-incomplete-markets/", "Optimal Climate Policy with Incomplete Markets"],
+    [/dhss_(us|nber)|dyrdahongsteinberg_us/, R + "global-ripple-effects-of-corporate-tax-reforms/", "Global Ripple Effects of Corporate Tax Reforms"],
+    [/crnyu/, R + "optimal-taxation-of-multinational-enterprises-a-ramsey-approach/", "Optimal Taxation of Multinational Enterprises: A Ramsey Approach"],
+    [/taxingmnes/, R + "a-macroeconomic-perspective-on-taxing-multinational-enterprises/", "A Macroeconomic Perspective on Taxing Multinational Enterprises"],
+    [/dkrr|dkr_|kaplan_riosrull/, R + "living-arrangements-and-labor-market-volatility-of-young-workers/", "Living Arrangements and Labor Market Volatility of Young Workers"],
+    [/pugsley.*emplfo/, R + "the-rise-of-pass-throughs-an-empirical-investigation/", "The Rise of Pass-Throughs: an Empirical Investigation"],
+    [/pugsley.*optimaltax/, R + "how-to-tax-capitalists-in-the-twenty-first-century/", "How to Tax Capitalists in the Twenty-First Century?"],
+    [/dyrda_jmp|flucunc/, R + "fluctuations-in-uncertainty-efficient-borrowing-constraints-and-firm-dynamics/", "Fluctuations in Uncertainty, Efficient Borrowing Constraints and Firm Dynamics"],
+    [/eco\d|lecture|syllabus/, "/teaching/", "Teaching"],
+    [/discussion/, "/discussions/", "Discussions"],
+    [/cv_|_cv|\/cv/, "/cv/", "CV"]
+  ];
+  var path = decodeURIComponent(location.pathname).toLowerCase();
+  if (path.indexOf("/files/") !== 0) return;
+  for (var i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(path)) {
+      var box = document.getElementById("nf-hint");
+      var a = document.createElement("a");
+      a.href = rules[i][1];
+      a.textContent = rules[i][2];
+      box.appendChild(document.createTextNode("You may be looking for "));
+      box.appendChild(a);
+      box.appendChild(document.createTextNode("."));
+      box.classList.add("on");
+      return;
+    }
+  }
+})();
+</script>
+```
