@@ -903,6 +903,7 @@ a.pub-title:hover {
 .sigma-note { max-width: 47rem; font-size: .85rem; line-height: 1.5; color: var(--ink-soft); margin-bottom: 1.5rem; }
 
 /* A figure cropped from the paper, on its page (_paper_notes/<key>.md). */
+.fig-lead { max-width: 42rem; margin: 0 0 1.4rem; color: var(--navy); font-weight: 500; }
 .paper-fig { max-width: 47rem; margin: 0 0 2rem; }
 .paper-fig img { display: block; width: 100%; height: auto; }
 .paper-fig figcaption { margin-top: .7rem; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
