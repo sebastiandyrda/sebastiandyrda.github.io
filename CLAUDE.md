@@ -151,3 +151,6 @@ so a deploy never shows new HTML with a browser's cached old CSS. Keep it.
 Six other notes show a "Key figure" cropped from the posted manuscript PDF
 (`gfx/figs/`, 200 dpi via pdftoppm). Recrop and recheck the caption and page
 anchor when that PDF is replaced; only strong figures are shown, by his choice.
+Give a replaced figure a NEW file name: images are cached for ten minutes and
+are not versioned the way styles.css is. The JIE figure comes from the slides.
+
