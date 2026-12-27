@@ -819,7 +819,7 @@ a.pub-title:hover {
 .paper-back a:hover { color: var(--red); }
 
 /* Estimate tables on a paper page (from files/intangible-elasticities.csv). */
-.estimates a, .paper-abstract a:not(.pub-link) {
+.estimates a, .sigma-note a, .paper-abstract a:not(.pub-link) {
   color: var(--navy-soft);
   text-decoration: underline;
   text-underline-offset: .15em;
@@ -835,9 +835,78 @@ a.pub-title:hover {
 }
 .estimates tbody th { font-weight: 500; }
 .estimates thead { background: var(--field); color: var(--navy); }
-.estimates small { display: block; color: var(--ink); margin-top: .15rem; }
 .estimates td:nth-child(2) { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
 @media (max-width: 32rem) {
   .estimates th, .estimates td { padding: .42rem .25rem; font-size: .82rem; }
   .estimates th, .estimates td { overflow-wrap: break-word; }
+}
+
+/* Figure 5 as HTML: study | dot on a 0-3 axis | input. Rows touch, so the
+   dotted line at one (a third of the way along) reads as continuous. */
+.sigma-fig { max-width: 47rem; margin: 2rem 0 1rem; font-size: .91rem; line-height: 1.35; }
+.sigma-fig figcaption { color: var(--navy); font-weight: 600; margin-bottom: .8rem; }
+.sigma-fig ul { list-style: none; margin: 0; padding: 0; }
+.sigma-fig li, .sigma-head, .sigma-axis {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr) 15rem;
+  column-gap: 1rem;
+  align-items: center;
+  margin: 0;
+}
+.sigma-head { color: var(--navy); font-weight: 600; border-bottom: 1px solid var(--ink-soft); padding-bottom: .4rem; }
+.sigma-head span:first-child, .sigma-study { text-align: right; }
+.sigma-input { padding: .35rem 0; }
+.sigma-input small { display: block; color: var(--ink-soft); font-size: .8rem; }
+.sigma-track {
+  position: relative;
+  align-self: stretch;
+  background:
+    linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+.sigma-track::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 33.333%;
+  border-left: 2px dotted var(--navy-soft);
+  transform: translateX(-1px);
+}
+.sigma-pt {
+  position: absolute;
+  top: 50%;
+  width: .6rem; height: .6rem;
+  margin: -.3rem 0 0 -.3rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.sigma-pt b {
+  position: absolute;
+  left: .8rem; top: 50%;
+  transform: translateY(-50%);
+  padding: 0 .15rem;
+  background: #fff;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.sigma-pt.flip b { left: auto; right: .8rem; }
+.sigma-fig .ours { color: var(--red); }
+.sigma-fig .ours .sigma-study, .sigma-fig .ours b { font-weight: 600; }
+.sigma-fig .ours .sigma-pt { background: var(--red); }
+.sigma-ticks { position: relative; height: 1.7rem; border-top: 1px solid var(--ink-soft); }
+.sigma-ticks i {
+  position: absolute;
+  top: .3rem;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: .8rem;
+  color: var(--ink-soft);
+}
+.sigma-note { max-width: 47rem; font-size: .85rem; line-height: 1.5; color: var(--ink-soft); margin-bottom: 1.5rem; }
+
+@media (max-width: 40rem) {
+  .sigma-fig li, .sigma-head, .sigma-axis { grid-template-columns: minmax(0, 1fr) 45%; column-gap: .8rem; }
+  .sigma-head span:first-child, .sigma-study { text-align: left; }
+  .sigma-head span:not(:first-child), .sigma-axis span:last-child { display: none; }
+  .sigma-study { grid-column: 1; grid-row: 1; padding-top: .45rem; font-weight: 500; }
+  .sigma-input { grid-column: 1; grid-row: 2; padding: 0 0 .45rem; font-size: .82rem; }
+  .sigma-track { grid-column: 2; grid-row: 1 / span 2; }
 }

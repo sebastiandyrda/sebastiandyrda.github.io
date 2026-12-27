@@ -140,8 +140,8 @@ the repo.
 ## Paper notes and the elasticity table
 
 `_paper_notes/<bibkey>.md` is optional extra text appended to that paper's page.
-`DHSS_IntanElast.md` includes a table generated from
-`files/intangible-elasticities.csv`. When that paper is revised, recheck the
+`DHSS_IntanElast.md` includes a table and an HTML version of Figure 5, both
+generated from `files/intangible-elasticities.csv`. When that paper is revised, recheck the
 CSV's numbers and `pdf_page` anchors, and the Figure 5 link in the note.
 Scholar journal metadata comes from the `journal` field of `@article` entries,
 never from `sitejournal`, which can name a journal that only gave an R&R.

@@ -321,36 +321,63 @@ def citation_meta(key, f, etype):
     return out
 
 
-def elasticity_table():
-    """Publish the same observations as HTML and CSV, with source locators."""
-    blocks = []
+def elasticity_rows():
     path = os.path.join(ROOT, "files", "intangible-elasticities.csv")
     with open(path, newline="", encoding="utf-8") as fh:
-        data = list(csv.DictReader(fh))
-    for group, cols, caption in [
-        ("DHSS", [("specification", "Method"), ("sigma", "σ"), ("se", "SE"), ("locator", "Source")],
-         "U.S. public firms · Dyrda, Hong, Sajid and Steinberg (2026)"),
-        ("comparison", [("study", "Study"), ("sigma", "σ"), ("input_a", "Input"), ("input_b", "Other input")],
-         "Other studies in Figure 5 · Each row compares a different pair of inputs")
-    ]:
-        blocks.append('<div class="estimates" role="region" aria-label="%s" tabindex="0">' % caption)
-        blocks.append('<table><caption>%s</caption><thead><tr>' % caption)
-        blocks.extend('<th scope="col">%s</th>' % label for _, label in cols)
-        blocks.append("</tr></thead><tbody>")
-        for row in data:
-            if row["group"] != group:
-                continue
-            blocks.append("<tr>")
-            for i, (field, _) in enumerate(cols):
-                value = html.escape(row[field])
-                if field == "study":
-                    value += "<small>%s</small>" % html.escape(row["locator"])
-                if field == "locator":
-                    value = '<a href="/files/DHSS_IntanElast.pdf#page=%s">%s</a>' % (int(row["pdf_page"]), value)
-                blocks.append('<th scope="row">%s</th>' % value if i == 0 else '<td>%s</td>' % value)
-            blocks.append("</tr>")
-        blocks.append("</tbody></table></div>")
-    return "\n".join(blocks)
+        return list(csv.DictReader(fh))
+
+
+def elasticity_table():
+    """The paper's own estimates, each linked to its table in the PDF."""
+    caption = "U.S. public firms \u00b7 Dyrda, Hong, Sajid and Steinberg (2026)"
+    out = ['<div class="estimates" role="region" aria-label="%s" tabindex="0">' % caption,
+           '<table><caption>%s</caption><thead><tr>' % caption]
+    out.extend('<th scope="col">%s</th>' % h for h in ("Method", "\u03c3", "SE", "Source"))
+    out.append("</tr></thead><tbody>")
+    for r in elasticity_rows():
+        if r["group"] == "DHSS":
+            out.append('<tr><th scope="row">%s</th><td>%s</td><td>%s</td>'
+                       '<td><a href="/files/DHSS_IntanElast.pdf#page=%d">%s</a></td></tr>'
+                       % (html.escape(r["specification"]), html.escape(r["sigma"]),
+                          html.escape(r["se"]), int(r["pdf_page"]), html.escape(r["locator"])))
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def elasticity_figure():
+    """Figure 5 of the paper as HTML, so labels stay text and reflow on a phone.
+
+    Drawn from the CSV rows whose source_in_DHSS starts with "Figure 5".
+    """
+    own = {"Structural model": "This paper (structural)",
+           "Treaty IV, country count": "This paper (treaty IV)"}
+    top = 3.0  # right end of the axis
+    rows = [r for r in elasticity_rows() if r["source_in_DHSS"].startswith("Figure 5")]
+    rows.sort(key=lambda r: -float(r["sigma"]))
+    out = ['<figure class="sigma-fig">',
+           '<figcaption>Estimates of the elasticity of substitution across studies</figcaption>',
+           '<div class="sigma-head"><span>Study</span><span></span>'
+           '<span>Intangible or nonrival input</span></div>', '<ul>']
+    for r in rows:
+        ours = r["group"] == "DHSS"
+        name = own[r["specification"]] if ours else r["study"]
+        inp = "Intangibles + capitalized R&D" if ours else r["input_a"]
+        other = "rival inputs" if ours else r["input_b"]
+        if not other.startswith(("IT", "Non-IT")):
+            other = other[0].lower() + other[1:]
+        other = other.replace("Non-IT", "non-IT")
+        x = float(r["sigma"])
+        out.append('<li%s><span class="sigma-study">%s</span>'
+                   '<span class="sigma-track"><span class="sigma-pt%s" style="left:%.2f%%"><b>%s</b></span></span>'
+                   '<span class="sigma-input">%s <small>vs. %s</small></span></li>'
+                   % (' class="ours"' if ours else "", html.escape(name),
+                      " flip" if x > 2.4 else "", 100 * x / top, html.escape(r["sigma"]),
+                      html.escape(inp), html.escape(other)))
+    ticks = "".join('<i style="left:%.2f%%">%d</i>' % (100 * t / top, t) for t in range(4))
+    out += ['</ul>',
+            '<div class="sigma-axis" aria-hidden="true"><span></span>'
+            '<span class="sigma-ticks">%s</span><span></span></div>' % ticks, '</figure>']
+    return "\n".join(out)
 
 
 def render_paper_page(etype, key, fields):
@@ -415,8 +442,10 @@ def render_paper_page(etype, key, fields):
     if os.path.isfile(note):
         with open(note, encoding="utf-8") as fh:
             note_text = fh.read()
-        if "<!-- elasticity-table -->" in note_text:
-            note_text = note_text.replace("<!-- elasticity-table -->", elasticity_table())
+        for mark, build in (("<!-- elasticity-table -->", elasticity_table),
+                            ("<!-- elasticity-figure -->", elasticity_figure)):
+            if mark in note_text:
+                note_text = note_text.replace(mark, build())
         doc.extend([note_text, ""])
     doc.append('<p class="paper-back"><a href="../">&larr; All research</a></p>')
     doc.append("")
