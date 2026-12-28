@@ -66,6 +66,11 @@ New working paper: ["Multinational Production and Substitution Toward Intangible
 [Upcoming Talks]{.news-label}
 
 ::: {.news-row}
+[Feb 2027]{.news-date}
+Miami Macro 2027, University of Miami
+:::
+
+::: {.news-row}
 [Mar 2027]{.news-date}
 Western University
 :::
